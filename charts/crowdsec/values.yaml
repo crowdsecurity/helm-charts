@@ -655,6 +655,12 @@ agent:
     timeoutSeconds: 5
     failureThreshold: 30
 
+  ## @param agent.lifecycle [object] Lifecycle hooks for the agent container (postStart, preStop, etc.)
+  lifecycle: {}
+    # preStop:
+    #   exec:
+    #     command: ["/bin/sh", "-c", "sleep 10"]
+
   # -- Enable service monitoring (exposes "metrics" port "6060" for Prometheus)
   metrics:
     ## @param agent.metrics.enabled Enable service monitoring for Prometheus (exposes port 6060)
