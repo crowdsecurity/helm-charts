@@ -1,6 +1,61 @@
 apiVersion: v1
 entries:
   crowdsec:
+  - annotations:
+      artifacthub.io/changes: |
+        - kind: changed
+          description: "Breaking: the chart is rewritten and values are restructured; read the migration guide before upgrading from 1.x"
+          links:
+            - name: Migration guide
+              url: https://github.com/crowdsecurity/helm-charts/blob/main/charts/crowdsec/MIGRATION.md
+        - kind: changed
+          description: "Breaking: LAPI requires an external PostgreSQL or MySQL database and runs as a stateless Deployment that can have several replicas"
+        - kind: changed
+          description: "Breaking: resources are renamed to <release>-crowdsec-<component> (e.g. the LAPI Service is crowdsec-lapi); update your bouncers' LAPI and AppSec URLs"
+        - kind: changed
+          description: "Breaking: labels follow app.kubernetes.io/* conventions, so workloads are recreated on upgrade"
+        - kind: changed
+          description: Configuration files are set per component with <component>.files and <component>.config
+        - kind: changed
+          description: The upstream CrowdSec image is used as-is, without the custom entrypoint script
+        - kind: changed
+          description: With TLS enabled, agents and AppSec always authenticate to LAPI with client certificates
+        - kind: changed
+          description: Console enrollment runs in a dedicated Job instead of at each LAPI start, so an invalid key or an unreachable Central API no longer crashes LAPI
+        - kind: added
+          description: Strict values.schema.json validation that names any unknown or 1.x key
+        - kind: added
+          description: agent.podLogs to read pod logs, and agent.hub / appsec.hub to install hub items
+        - kind: removed
+          description: SQLite support, the persistent volumes, container_runtime, secrets.username/password and PodMonitor support
+        - kind: removed
+          description: Out-of-the-box Docker JSON log support (manual configuration is documented in the migration guide)
+      artifacthub.io/prerelease: "true"
+    apiVersion: v2
+    appVersion: v1.8.3
+    created: "2026-12-17T15:29:00.799295701Z"
+    description: CrowdSec is an open-source, lightweight security engine that detects
+      and responds to bad behaviours.
+    digest: 61a0b76105485f85c02e2405d89bff61abcd55771c00f1a9d5ae31d434990d1c
+    home: https://crowdsec.net
+    icon: https://raw.githubusercontent.com/crowdsecurity/crowdsec-docs/main/crowdsec-docs/static/img/crowdsec_logo.png
+    keywords:
+    - crowdsec
+    - security
+    - waf
+    - ids
+    kubeVersion: '>=1.27.0-0'
+    maintainers:
+    - name: CrowdSec
+      url: https://crowdsec.net
+    name: crowdsec
+    sources:
+    - https://github.com/crowdsecurity/crowdsec
+    - https://github.com/crowdsecurity/helm-charts
+    type: application
+    urls:
+    - https://github.com/crowdsecurity/helm-charts/releases/download/crowdsec-2.0.0-rc.1/crowdsec-2.0.0-rc.1.tgz
+    version: 2.0.0-rc.1
   - apiVersion: v2
     appVersion: v1.8.2
     created: "2026-11-05T12:38:21.025451638Z"
@@ -1119,4 +1174,4 @@ entries:
     urls:
     - https://github.com/crowdsecurity/helm-charts/releases/download/helloworld-0.1.0/helloworld-0.1.0.tgz
     version: 0.1.0
-generated: "2026-11-05T12:38:21.025722988Z"
+generated: "2026-12-17T15:29:00.799628398Z"
