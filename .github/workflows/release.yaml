@@ -1,6 +1,12 @@
 name: Release Charts
 
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      mark_as_latest:
+        description: "Mark the GitHub release as 'Latest' (untick for a pre-release)"
+        type: boolean
+        default: true
 env:
   CHART_DIR: charts/crowdsec
 
@@ -61,6 +67,7 @@ jobs:
         id: cr
         with:
           config: cr.yaml
+          mark_as_latest: ${{ inputs.mark_as_latest }}
         env:
           CR_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
           CR_SKIP_EXISTING: true
