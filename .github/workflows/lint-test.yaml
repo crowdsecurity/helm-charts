@@ -72,3 +72,7 @@ jobs:
       # Installs the chart once per charts/crowdsec/ci/*-values.yaml and runs `helm test`
       - name: Run chart-testing (install)
         run: ct install --charts charts/crowdsec --namespace crowdsec
+
+      # With TLS, bouncers still authenticate with API keys, which AppSec checks against LAPI
+      - name: AppSec bouncer API keys with TLS
+        run: hack/ci/appsec-tls-e2e.sh

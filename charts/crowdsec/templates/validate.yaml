@@ -27,6 +27,10 @@
 {{- if not .Values.lapi.database.existingSecret -}}
 {{- fail "lapi.database.existingSecret is required: create a Secret holding the database password." -}}
 {{- end -}}
+{{- $clientVerification := dig "api" "server" "tls" "client_verification" "" .Values.lapi.config -}}
+{{- if and .Values.tls.enabled (has $clientVerification (list "RequireAndVerifyClientCert" "RequireAnyClientCert")) -}}
+{{- fail (printf "lapi.config.api.server.tls.client_verification: %s is not supported: the LAPI health probes, the wait-for-lapi init containers, bouncers using API keys and AppSec (which checks those keys against LAPI) connect without a client certificate. Use VerifyClientCertIfGiven (the default)." $clientVerification) -}}
+{{- end -}}
 {{- if and (or .Values.lapi.console.enrollKey .Values.lapi.console.instanceName .Values.lapi.console.tags) (not .Values.lapi.onlineAPI.enabled) -}}
 {{- fail "lapi.console requires lapi.onlineAPI.enabled: Console enrollment goes through the Central API." -}}
 {{- end -}}

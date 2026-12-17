@@ -2,6 +2,25 @@ suite: validation
 templates:
   - validate.yaml
 tests:
+  - it: refuses mandatory client certificates with TLS
+    set:
+      lapi.database: {host: pg, existingSecret: db}
+      agent.podLogs: [{namespace: a, pod: b, program: c}]
+      tls.enabled: true
+      lapi.config.api.server.tls.client_verification: RequireAndVerifyClientCert
+    asserts:
+      - failedTemplate:
+          errorPattern: "client_verification: RequireAndVerifyClientCert is not supported"
+  - it: refuses mandatory client certificates with TLS and AppSec
+    set:
+      lapi.database: {host: pg, existingSecret: db}
+      agent.podLogs: [{namespace: a, pod: b, program: c}]
+      tls.enabled: true
+      appsec.enabled: true
+      lapi.config.api.server.tls.client_verification: RequireAnyClientCert
+    asserts:
+      - failedTemplate:
+          errorPattern: "client_verification: RequireAnyClientCert is not supported"
   - it: refuses Console enrollment without the Central API
     set:
       lapi.database: {host: pg, existingSecret: db}

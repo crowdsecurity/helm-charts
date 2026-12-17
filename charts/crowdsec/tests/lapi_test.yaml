@@ -139,6 +139,20 @@ tests:
         notMatchRegex:
           path: data["config.yaml.local"]
           pattern: online_client
+  - it: accepts API keys without client certificate with TLS (bouncers, AppSec key checks)
+    template: lapi/configmap.yaml
+    set:
+      tls.enabled: true
+    asserts:
+      - matchRegex:
+          path: data["config.yaml.local"]
+          pattern: "tls:\\n\\s+client_verification: VerifyClientCertIfGiven"
+  - it: leaves client verification alone without TLS
+    template: lapi/configmap.yaml
+    asserts:
+      - notMatchRegex:
+          path: data["config.yaml.local"]
+          pattern: client_verification
   - it: serves HTTPS with TLS
     template: lapi/deployment.yaml
     set:

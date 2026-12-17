@@ -18,6 +18,14 @@
     "token" "${REGISTRATION_TOKEN}"
     "allowed_ranges" (list "127.0.0.1/32" "::1/128" "10.0.0.0/8" "172.16.0.0/12" "192.168.0.0/16" "fc00::/7"))
 }}
+{{- if .Values.tls.enabled }}
+{{- /*
+  Client certificates are checked when presented (agents, AppSec), but not required: bouncers
+  authenticate with API keys, and AppSec validates the keys it receives by calling LAPI with them,
+  without a client certificate. Set explicitly so that it does not depend on CrowdSec's default.
+*/}}
+{{- $_ := set $server "tls" (dict "client_verification" "VerifyClientCertIfGiven") }}
+{{- end }}
 {{- if .Values.lapi.onlineAPI.enabled }}
 {{- $_ := set $server "online_client" (dict "credentials_path" "/etc/crowdsec-capi/online_api_credentials.yaml") }}
 {{- end }}
