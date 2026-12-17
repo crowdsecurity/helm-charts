@@ -2,8 +2,8 @@ apiVersion: v2
 name: crowdsec
 description: CrowdSec is an open-source, lightweight security engine that detects and responds to bad behaviours.
 type: application
-version: 2.0.0
-appVersion: v1.8.2
+version: 2.0.0-rc.1
+appVersion: v1.8.3
 kubeVersion: ">=1.27.0-0"
 home: https://crowdsec.net
 icon: https://raw.githubusercontent.com/crowdsecurity/crowdsec-docs/main/crowdsec-docs/static/img/crowdsec_logo.png
@@ -19,6 +19,7 @@ maintainers:
   - name: CrowdSec
     url: https://crowdsec.net
 annotations:
+  artifacthub.io/prerelease: "true"
   artifacthub.io/changes: |
     - kind: changed
       description: "Breaking: the chart is rewritten and values are restructured; read the migration guide before upgrading from 1.x"
