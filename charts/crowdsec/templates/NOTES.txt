@@ -17,3 +17,24 @@ http://{{ .Release.Name }}-service:8080
 http://{{ .Release.Name }}-appsec-service:7422
 {{- end }}
 
+################################################################################
+WARNING: crowdsec chart 2.0.0 is coming, with BREAKING CHANGES
+################################################################################
+
+The next major version of this chart is a full rewrite. Upgrading from 0.x
+requires manual steps:
+  - LAPI requires an external PostgreSQL or MySQL database (no more SQLite)
+  - values are restructured, and 0.x keys are rejected
+  - Services are renamed: update the LAPI and AppSec URLs of your bouncers
+  - existing workloads must be deleted before an in-place upgrade
+
+To stay on 0.x until you are ready, pin the chart version:
+  - Helm:    --version '<2.0.0'
+  - Flux:    version: "<2.0.0"         (HelmRelease, spec.chart.spec)
+  - Argo CD: targetRevision: "<2.0.0"  (Application, spec.source)
+
+Migration guide (it calls the current 0.x chart "1.x"):
+https://github.com/crowdsecurity/helm-charts/blob/crowdsec-2.0.0-rc.1/charts/crowdsec/MIGRATION.md
+
+To test the release candidate on a non-production cluster: --version 2.0.0-rc.1
+Feedback: https://github.com/crowdsecurity/helm-charts/pull/367

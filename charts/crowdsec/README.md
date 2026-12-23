@@ -1,6 +1,18 @@
 # crowdsec
 
-![Version: 0.24.3](https://img.shields.io/badge/Version-0.24.3-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: v1.8.2](https://img.shields.io/badge/AppVersion-v1.8.2-informational?style=flat-square)
+![Version: 0.25.0](https://img.shields.io/badge/Version-0.25.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: v1.8.3](https://img.shields.io/badge/AppVersion-v1.8.3-informational?style=flat-square)
+
+> [!WARNING]
+> **Chart 2.0.0 is coming, with breaking changes.** It is a full rewrite, and upgrading from 0.x requires manual steps:
+>
+> - LAPI requires an external PostgreSQL or MySQL database (SQLite is no longer supported)
+> - values are restructured, and 0.x keys are rejected
+> - Services are renamed, so the LAPI and AppSec URLs of your bouncers must be updated
+> - existing workloads must be deleted before an in-place upgrade
+>
+> To stay on 0.x until you are ready, pin the chart version to `<2.0.0`: `--version '<2.0.0'` with Helm, `version: "<2.0.0"` in a Flux `HelmRelease`, or `targetRevision: "<2.0.0"` in an Argo CD `Application`.
+>
+> Read the [migration guide](https://github.com/crowdsecurity/helm-charts/blob/crowdsec-2.0.0-rc.1/charts/crowdsec/MIGRATION.md) (it calls the current 0.x chart "1.x"). You can test the release candidate on a non-production cluster with `--version 2.0.0-rc.1`, and give feedback in [#367](https://github.com/crowdsecurity/helm-charts/pull/367).
 
 Crowdsec helm chart is an open-source, lightweight agent to detect and respond to bad behaviours.
 
