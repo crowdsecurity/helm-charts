@@ -14,9 +14,23 @@ type: application
 # This is the chart version. This version number should be incremented each time you make changes
 # to the chart and its templates, including the app version.
 # Versions are expected to follow Semantic Versioning (https://semver.org/)
-version: 0.24.3
+version: 0.25.0
 
 # This is the version number of the application being deployed. This version number should be
 # incremented each time you make changes to the application. Versions are not expected to
 # follow Semantic Versioning. They should reflect the version the application is using.
-appVersion: v1.8.2
+appVersion: v1.8.3
+annotations:
+  artifacthub.io/changes: |
+    - kind: changed
+      description: "Upcoming breaking change: chart 2.0.0 will be a full rewrite with restructured values and renamed resources, and LAPI will require an external PostgreSQL or MySQL database. Pin the chart version to <2.0.0 until you are ready to migrate"
+      links:
+        - name: Migration guide
+          url: https://github.com/crowdsecurity/helm-charts/blob/crowdsec-2.0.0-rc.1/charts/crowdsec/MIGRATION.md
+        - name: Feedback on 2.0.0
+          url: https://github.com/crowdsecurity/helm-charts/pull/367
+    - kind: security
+      description: Update CrowdSec to v1.8.3, which fixes two WAF bypasses and a potential authentication bypass in the HTTP datasource
+      links:
+        - name: CrowdSec v1.8.3 release notes
+          url: https://github.com/crowdsecurity/crowdsec/releases/tag/v1.8.3
